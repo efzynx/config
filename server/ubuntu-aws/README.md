@@ -8,6 +8,7 @@ Shell berjalan di server, bukan di terminal lokal. Mengganti terminal lokal (Kit
 
 - `.zshrc` — konfigurasi zsh yang dipakai di server.
 - `.tmux.conf` — tmux: sesi tidak mati saat SSH putus, mouse aktif, split pane mengikuti folder saat ini.
+- `tmux-cheat-sheet.md` — cheat sheet keybinding tmux: sesi, window, pane, dan copy mode.
 - `nvim/init.lua` — Neovim minimal tanpa plugin untuk edit config dan log.
 - `.gitconfig` — identitas Git, branch default `main`, pull rebase, alias `st`/`co`/`lg`.
 - `starship/starship.toml` — prompt Starship ringkas dengan hostname selalu terlihat supaya tidak salah mesin.
