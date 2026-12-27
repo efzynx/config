@@ -8,7 +8,7 @@ Repo ini hanya tempat menyimpan pengaturan Linux pribadi: konfigurasi shell, ter
 
 Setiap lingkungan punya folder sendiri supaya konfigurasi antar mesin tidak tercampur:
 
-- `server/ubuntu-aws/` — pengaturan shell server Ubuntu di AWS (zsh, Starship, zoxide).
+- `server/ubuntu-aws/` — pengaturan server Ubuntu di AWS: zsh, Starship, zoxide, tmux, Neovim, Git, dan ncdu.
 - Folder lain akan ditambahkan sesuai kebutuhan, misalnya konfigurasi zsh komputer lokal dan sistem operasi lain.
 
 ## Catatan keamanan

@@ -1,6 +1,6 @@
-# Server Ubuntu AWS: shell zsh
+# Server Ubuntu AWS
 
-Pengaturan shell untuk server Ubuntu 24.04 di AWS yang diakses lewat SSH dengan user `ubuntu`. Tujuannya sesi SSH yang nyaman seperti di komputer lokal: prompt berwarna, lompat folder dengan `z`, menu completion dengan Tab, saran perintah dari riwayat, dan syntax highlighting saat mengetik.
+Pengaturan untuk server Ubuntu 24.04 di AWS yang diakses lewat SSH dengan user `ubuntu`. Tujuannya sesi SSH yang nyaman seperti di komputer lokal: prompt berwarna, lompat folder dengan `z`, menu completion dengan Tab, saran perintah dari riwayat, syntax highlighting saat mengetik, sesi tmux yang tidak mati saat koneksi putus, editor Neovim, dan alat bantu seperti ncdu.
 
 Shell berjalan di server, bukan di terminal lokal. Mengganti terminal lokal (Kitty, Ghostty, Konsole) tidak mengubah shell server, jadi konfigurasi ini harus dipasang di server.
 
@@ -25,7 +25,7 @@ bash install.sh
 Atau manual:
 
 ```bash
-sudo apt update && sudo apt install -y zsh zoxide fzf zsh-autosuggestions zsh-syntax-highlighting tmux ncdu neovim
+sudo apt update && sudo apt install -y zsh zoxide fzf zsh-autosuggestions zsh-syntax-highlighting tmux ncdu neovim kitty-terminfo
 mkdir -p ~/.local/bin && curl -sS https://starship.rs/install.sh | sh -s -- -y -b ~/.local/bin
 cp .zshrc ~/.zshrc && cp .tmux.conf ~/.tmux.conf && cp .gitconfig ~/.gitconfig
 mkdir -p ~/.config/nvim && cp nvim/init.lua ~/.config/nvim/init.lua && cp starship/starship.toml ~/.config/starship.toml
@@ -39,6 +39,7 @@ exec zsh
 - Mengganti shell default memakai `sudo usermod -s /usr/bin/zsh ubuntu`, bukan `chsh`, karena `chsh` meminta password user yang tidak ada.
 - SSH tidak perlu `sudo` dari komputer lokal. Cukup pastikan izin file key benar: `chmod 600 <key>.pem`.
 
-## Catatan paste di Kitty
+## Catatan Kitty
 
-Menempel blok perintah multi-baris ke sesi SSH lewat Kitty bisa membuat newline hilang dan perintah menyatu jadi satu baris. Gunakan perintah satu baris yang digabung `&&`, atau untuk menulis file gunakan `printf '%s\n'` dengan tiap baris sebagai argumen terpisah.
+- Terminfo: Kitty mengirim `TERM=xterm-kitty` ke server. Ubuntu tidak membawa definisi terminfo Kitty secara bawaan, sehingga perintah seperti `clear` gagal dengan pesan `'xterm-kitty': unknown terminal type`. Perbaikannya dua lapis: paket `kitty-terminfo` dipasang lewat apt, dan `.zshrc` mengecek terminfo saat shell mulai lalu otomatis turun ke `TERM=xterm-256color` kalau definisinya tidak ada. Perbaikan cepat di sesi yang sedang terbuka: `export TERM=xterm-256color && clear`.
+- Paste multi-baris: menempel blok perintah multi-baris ke sesi SSH lewat Kitty bisa membuat newline hilang dan perintah menyatu jadi satu baris. Gunakan perintah satu baris yang digabung `&&`, atau untuk menulis file gunakan `printf '%s\n'` dengan tiap baris sebagai argumen terpisah.
