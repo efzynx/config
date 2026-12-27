@@ -5,7 +5,7 @@ set -euo pipefail
 # Jalankan di server sebagai user ubuntu: bash install.sh
 
 sudo apt update
-sudo apt install -y zsh zoxide fzf zsh-autosuggestions zsh-syntax-highlighting tmux ncdu neovim
+sudo apt install -y zsh zoxide fzf zsh-autosuggestions zsh-syntax-highlighting tmux ncdu neovim kitty-terminfo
 
 # Starship ke ~/.local/bin: user ubuntu di AWS tidak punya password,
 # installer bawaan ke /usr/local/bin meminta sudo password.
