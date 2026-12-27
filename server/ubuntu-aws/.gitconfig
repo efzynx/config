@@ -1,0 +1,15 @@
+[user]
+	name = Ahmad Fauzan Adiman
+	email = me@efzyn.my.id
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
+[core]
+	editor = nvim
+[alias]
+	st = status -sb
+	co = checkout
+	lg = log --oneline --graph --decorate -20

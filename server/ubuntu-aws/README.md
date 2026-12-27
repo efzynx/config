@@ -7,6 +7,11 @@ Shell berjalan di server, bukan di terminal lokal. Mengganti terminal lokal (Kit
 ## Isi folder
 
 - `.zshrc` — konfigurasi zsh yang dipakai di server.
+- `.tmux.conf` — tmux: sesi tidak mati saat SSH putus, mouse aktif, split pane mengikuti folder saat ini.
+- `nvim/init.lua` — Neovim minimal tanpa plugin untuk edit config dan log.
+- `.gitconfig` — identitas Git, branch default `main`, pull rebase, alias `st`/`co`/`lg`.
+- `starship/starship.toml` — prompt Starship ringkas dengan hostname selalu terlihat supaya tidak salah mesin.
+- `ncdu` dipasang lewat apt untuk mencari folder yang menghabiskan disk, tanpa file konfigurasi.
 - `install.sh` — skrip pemasangan satu kali.
 
 ## Cara pasang
@@ -20,9 +25,10 @@ bash install.sh
 Atau manual:
 
 ```bash
-sudo apt update && sudo apt install -y zsh zoxide fzf zsh-autosuggestions zsh-syntax-highlighting
+sudo apt update && sudo apt install -y zsh zoxide fzf zsh-autosuggestions zsh-syntax-highlighting tmux ncdu neovim
 mkdir -p ~/.local/bin && curl -sS https://starship.rs/install.sh | sh -s -- -y -b ~/.local/bin
-cp .zshrc ~/.zshrc
+cp .zshrc ~/.zshrc && cp .tmux.conf ~/.tmux.conf && cp .gitconfig ~/.gitconfig
+mkdir -p ~/.config/nvim && cp nvim/init.lua ~/.config/nvim/init.lua && cp starship/starship.toml ~/.config/starship.toml
 sudo usermod -s /usr/bin/zsh ubuntu
 exec zsh
 ```
