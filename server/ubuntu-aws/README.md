@@ -1,0 +1,38 @@
+# Server Ubuntu AWS: shell zsh
+
+Pengaturan shell untuk server Ubuntu 24.04 di AWS yang diakses lewat SSH dengan user `ubuntu`. Tujuannya sesi SSH yang nyaman seperti di komputer lokal: prompt berwarna, lompat folder dengan `z`, menu completion dengan Tab, saran perintah dari riwayat, dan syntax highlighting saat mengetik.
+
+Shell berjalan di server, bukan di terminal lokal. Mengganti terminal lokal (Kitty, Ghostty, Konsole) tidak mengubah shell server, jadi konfigurasi ini harus dipasang di server.
+
+## Isi folder
+
+- `.zshrc` — konfigurasi zsh yang dipakai di server.
+- `install.sh` — skrip pemasangan satu kali.
+
+## Cara pasang
+
+Di sesi SSH server:
+
+```bash
+bash install.sh
+```
+
+Atau manual:
+
+```bash
+sudo apt update && sudo apt install -y zsh zoxide fzf zsh-autosuggestions zsh-syntax-highlighting
+mkdir -p ~/.local/bin && curl -sS https://starship.rs/install.sh | sh -s -- -y -b ~/.local/bin
+cp .zshrc ~/.zshrc
+sudo usermod -s /usr/bin/zsh ubuntu
+exec zsh
+```
+
+## Catatan AWS
+
+- User `ubuntu` di AWS tidak punya password; login hanya dengan key pair. Installer Starship bawaan meminta sudo password saat memasang ke `/usr/local/bin`, jadi Starship dipasang ke `~/.local/bin` tanpa sudo, dan `.zshrc` menambahkan folder itu ke `PATH`.
+- Mengganti shell default memakai `sudo usermod -s /usr/bin/zsh ubuntu`, bukan `chsh`, karena `chsh` meminta password user yang tidak ada.
+- SSH tidak perlu `sudo` dari komputer lokal. Cukup pastikan izin file key benar: `chmod 600 <key>.pem`.
+
+## Catatan paste di Kitty
+
+Menempel blok perintah multi-baris ke sesi SSH lewat Kitty bisa membuat newline hilang dan perintah menyatu jadi satu baris. Gunakan perintah satu baris yang digabung `&&`, atau untuk menulis file gunakan `printf '%s\n'` dengan tiap baris sebagai argumen terpisah.
